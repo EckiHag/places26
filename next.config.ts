@@ -6,14 +6,17 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "beihaggis.de",
+        pathname: "/uploads/**",
       },
       {
         protocol: "https",
         hostname: "images.unsplash.com",
+        pathname: "/**",
       },
       {
         protocol: "https",
         hostname: "picsum.photos",
+        pathname: "/**",
       },
     ],
   },

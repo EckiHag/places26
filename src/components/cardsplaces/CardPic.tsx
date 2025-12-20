@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiEdit } from "react-icons/fi";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
+import { makeBeihaggisImageUrl } from "@/lib/util/makeBeihaggisImageUrl";
 
 interface CardPicProps {
   subjectId: string;
@@ -119,9 +120,9 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
             <div className="w-full max-w-[500px] h-full max-h-[400px] flex justify-center">
               <Image
                 alt="NextUI place Image"
-                src={`https://beihaggis.de/${pic.image.replace(/^.\//, "")}`}
-                width={500} // Setze eine sinnvolle Breite
-                height={500} // Setze eine sinnvolle Höhe
+                src={makeBeihaggisImageUrl(pic.image)}
+                width={500}
+                height={500}
                 priority
                 className="cursor-pointer w-full max-w-full h-auto object-contain"
                 onClick={() => setIsOpen(true)}
@@ -176,7 +177,7 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
             <ModalBody className="flex justify-center items-center h-full">
               <Image
                 alt="Full Size Image"
-                src={`https://beihaggis.de/${pic.image?.replace(/^.\//, "")}`}
+                src={makeBeihaggisImageUrl(pic.image)}
                 width={1200}
                 height={1200}
                 className="max-w-[100%] max-h-[95dvh] object-contain cursor-pointer"

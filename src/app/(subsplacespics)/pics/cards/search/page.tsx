@@ -1,3 +1,4 @@
+// cards/search/page.tsx
 import { getPicsByBelongstoid } from "@/app/actions/picActions";
 import { getPlaceById } from "@/app/actions/placeActions";
 import Link from "next/link";

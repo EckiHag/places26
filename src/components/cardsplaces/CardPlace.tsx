@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { makeBeihaggisImageUrl } from "@/lib/util/makeBeihaggisImageUrl";
 
 interface Props {
   subjectId: string;
@@ -39,7 +40,8 @@ export default function CardPlace({ subjectId, placeId, image, title, descriptio
   return (
     <Card className="max-w-[350px] lg:max-w-[600px] lg:min-w-[600px] min-h-[200px] mx-4 bg-pplaces-300">
       <CardHeader className="relative w-full items-center justify-center p-0">
-        <Image alt="NextUI place Image" src={`https://beihaggis.de/${image?.replace(/^.\//, "")}`} width={500} height={500} className="w-full h-[300px] object-cover" />
+        <Image alt="NextUI placeholder Image" src={makeBeihaggisImageUrl(image)} width={500} height={500} className="w-full h-[300px] object-cover" />
+        {/* <Image alt="NextUI place Image" src={`https://beihaggis.de/${image?.replace(/^.\//, "")}`} width={500} height={500} className="w-full h-[300px] object-cover" /> */}
       </CardHeader>
       <Divider />
       <CardBody className="flex flex-col justify-between items-center gap-3 bg-pplaces-400 p-4">

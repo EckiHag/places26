@@ -63,11 +63,6 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
         return;
       }
 
-      // if (!uploadPassword) {
-      //   toast.error("Zum Löschen fehlt das UPLOAD_PASSWORD!");
-      //   return;
-      // }
-
       const result = await deletePicWithId(pic.id);
       console.log("Result of deletePic", result);
 

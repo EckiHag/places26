@@ -30,7 +30,7 @@ interface CardPicProps {
     ord: number | null;
   };
 }
-// href={`/pics/editpic/new?placeId=${placeId}&subjectId=${subjectId}`}
+
 export default function CardPic({ subjectId, place, pic }: CardPicProps) {
   const { data: session } = useSession();
   const userRole = session?.user?.role as string | undefined; // Explizite Typisierung als string | undefined
@@ -62,14 +62,10 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
     console.error("CardPic: pic is undefined!");
     return <div>Fehler: Kein Bild gefunden</div>;
   }
-  // const getFirstWords = (text: string, wordCount: number) => {
-  //   return text.split(" ").slice(0, wordCount).join(" ") + " ...";
-  // };
 
   const handleDelete = async () => {
     try {
-      const uploadPassword = process.env.NEXT_PUBLIC_UPLOAD_PASSWORD;
-
+      const uploadPassword = process.env.UPLOAD_PASSWORD;
       if (!pic?.image) {
         toast.error("Kein Bild vorhanden.");
         return;

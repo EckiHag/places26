@@ -12,6 +12,7 @@
 //   return (
 
 import { getPicsByBelongstoid } from "@/app/actions/picActions";
+import { makeBeihaggisImageUrl } from "@/lib/util/makeBeihaggisImageUrl";
 import GalleryPage from "./GalleryPage";
 
 export type paramsType = Promise<{ id: string }>;
@@ -31,7 +32,7 @@ export default async function PlacesWithCreatorsubject(props: { params: paramsTy
 
   const slides = sortedPics?.map((slide) => ({
     ...slide, // Behalte alle ursprünglichen Eigenschaften
-    src: `https://beihaggis.de/${slide.image?.replace(/^.\//, "")}`, // Transformiere `image` zu `src`
+    src: makeBeihaggisImageUrl(slide.image), // Transformiere `image` zu `src`
     image: undefined, // Entferne die ursprüngliche `image`-Eigenschaft
     imgwidth: slide.imgwidth ?? undefined, // `null` in `undefined` umwandeln
     imgheight: slide.imgheight ?? undefined, // `null` in `undefined` umwandeln

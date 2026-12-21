@@ -50,7 +50,7 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
   };
   const handleDelete = async () => {
     try {
-      const uploadPassword = process.env.NEXT_PUBLIC_UPLOAD_PASSWORD;
+      // const uploadPassword = process.env.NEXT_PUBLIC_UPLOAD_PASSWORD;
 
       if (!pic?.image) {
         toast.error("Kein Bild vorhanden.");
@@ -63,12 +63,12 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
         return;
       }
 
-      if (!uploadPassword) {
-        toast.error("Zum Löschen fehlt das UPLOAD_PASSWORD!");
-        return;
-      }
+      // if (!uploadPassword) {
+      //   toast.error("Zum Löschen fehlt das UPLOAD_PASSWORD!");
+      //   return;
+      // }
 
-      const result = await deletePicWithId(pic.id, pic.image);
+      const result = await deletePicWithId(pic.id);
       console.log("Result of deletePic", result);
 
       if (result === true) {

@@ -86,7 +86,7 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
         return;
       }
 
-      const result = await deletePicWithId(pic.id, pic.image);
+      const result = await deletePicWithId(pic.id);
       console.log("Result of deletePic", result);
 
       if (result === true) {

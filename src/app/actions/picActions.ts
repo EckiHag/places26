@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { PicSchema, picSchema } from "@/lib/schemas/picSchema";
 import { Pics } from "@prisma/client";
 import { z } from "zod";
+import { auth } from "@/auth";
 
 // export type Slide = {
 //   id: string;
@@ -182,8 +183,8 @@ export async function updatePicsOrd(sortedPics: Pics[]) {
         prisma.pics.update({
           where: { id: pic.id },
           data: { ord: pic.ord },
-        })
-      )
+        }),
+      ),
     );
 
     return { success: true, updatedPics };
@@ -193,37 +194,39 @@ export async function updatePicsOrd(sortedPics: Pics[]) {
   }
 }
 
-export const deletePicWithId = async (id: string, image: string): Promise<boolean> => {
-  console.log("deletePicWithId wurde mit folgender ID aufgerufen:", id);
-  console.log("deletePicWithId wurde mit folgendem Bild aufgerufen:", image);
-
-  const deleteResponse = await deleteImageFile(image);
-
-  if (!deleteResponse.success) {
-    console.error("Bild konnte nicht gelöscht werden:", deleteResponse.message);
-    return false;
-  }
-
+export const deletePicWithId = async (id: string): Promise<boolean> => {
   try {
-    const deletedPic = await prisma.pics.delete({
+    const session = await auth();
+    if (session?.user?.role !== "ADMIN26") return false;
+
+    const pic = await prisma.pics.findUnique({
       where: { id },
+      select: { image: true },
     });
-    console.log("Der Datensatz wurde erfolgreich gelöscht:", deletedPic);
+    if (!pic?.image) return false;
+
+    const result = await deleteImageFile(pic.image);
+    if (!result.success) {
+      console.error("Bild konnte nicht gelöscht werden:", result.message);
+      return false;
+    }
+
+    await prisma.pics.delete({ where: { id } });
     return true;
   } catch (error) {
-    console.error("Fehler beim Löschen des Datensatzes:", error);
+    console.error("Fehler beim Löschen des Fotos:", error);
     return false;
   }
 };
 
-export const deleteImageFile = async (imagePath: string): Promise<{ success: boolean; message?: string }> => {
+const deleteImageFile = async (imagePath: string): Promise<{ success: boolean; message?: string }> => {
   try {
     if (!imagePath) {
       console.error("Fehler: Kein Bildpfad angegeben.");
       return { success: false, message: "Kein Bildpfad angegeben." };
     }
 
-    const uploadPassword = process.env.NEXT_PUBLIC_UPLOAD_PASSWORD;
+    const uploadPassword = process.env.UPLOAD_PASSWORD;
     if (!uploadPassword) {
       console.error("Fehler: UPLOAD_PASSWORD ist nicht gesetzt.");
       return { success: false, message: "UPLOAD_PASSWORD nicht gesetzt." };

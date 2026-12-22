@@ -65,7 +65,6 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
 
   const handleDelete = async () => {
     try {
-      const uploadPassword = process.env.UPLOAD_PASSWORD;
       if (!pic?.image) {
         toast.error("Kein Bild vorhanden.");
         return;
@@ -74,11 +73,6 @@ export default function CardPic({ subjectId, place, pic }: CardPicProps) {
       const userConfirmed = window.confirm("Möchten Sie das Bild wirklich löschen?");
       if (!userConfirmed) {
         toast.error("Das Löschen wurde nicht bestätigt!");
-        return;
-      }
-
-      if (!uploadPassword) {
-        toast.error("Zum Löschen fehlt das UPLOAD_PASSWORD!");
         return;
       }
 
